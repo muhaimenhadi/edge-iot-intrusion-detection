@@ -1,3 +1,4 @@
+from importlib.util import module_from_spec, spec_from_file_location
 import os
 os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
@@ -51,6 +52,11 @@ def worker(args):
     raw=pd.read_csv(manifest['source'],low_memory=False).iloc[source_rows].copy()
     raw.columns=raw.columns.str.strip()
     numeric=pipeline[0].transformers_[0][2];cats=pipeline[0].transformers_[1][2]
+    spec = spec_from_file_location('canonical_category_source', Path(__file__).with_name('prepare-data.py'))
+    source = module_from_spec(spec)
+    spec.loader.exec_module(source)
+    canonical_category = source.canonical_category
+
     def preprocess(frame):
         frame=frame.copy()
         for c in numeric:
@@ -61,7 +67,6 @@ def worker(args):
             frame[c]=pd.to_numeric(v.mask(missing),errors='coerce').astype(float).replace([np.inf,-np.inf],np.nan)
         for c in cats:
             if manifest.get('preprocessing_version',2)>=3:
-                from preprocessing_v3 import canonical_category
                 frame[c]=frame[c].map(canonical_category)
             else:
                 frame[c]=frame[c].astype('string').str.strip().fillna('<missing>').astype(str)

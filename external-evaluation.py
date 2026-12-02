@@ -1,3 +1,4 @@
+from importlib.util import module_from_spec, spec_from_file_location
 import argparse
 import csv
 import hashlib
@@ -56,7 +57,10 @@ def main():
     a = parser.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(a.project))
-    from run_experiments_v3 import build_variant
+    spec = spec_from_file_location('build_variant_source', Path(__file__).with_name('train-original.py'))
+    source = module_from_spec(spec)
+    spec.loader.exec_module(source)
+    build_variant = source.build_variant
     tf.config.set_visible_devices([], 'GPU')
     tf.config.threading.set_intra_op_parallelism_threads(4)
     tf.config.threading.set_inter_op_parallelism_threads(1)
