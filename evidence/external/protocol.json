@@ -1,0 +1,55 @@
+{
+  "features": [
+    "duration",
+    "forward_packets",
+    "backward_packets",
+    "protocol_tcp",
+    "protocol_udp",
+    "protocol_icmp"
+  ],
+  "seeds": [
+    7,
+    42,
+    123,
+    2024
+  ],
+  "group_split_seed": 31415,
+  "source_sha256": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+  "train_size": 202631,
+  "validation_size": 8408,
+  "validation_float32_overlap_excluded": 4,
+  "class_weights": [
+    2.1342609171915483,
+    0.6529743490590358
+  ],
+  "scaler_mean": [
+    7.803373490299982,
+    9.484767878557575,
+    3.8850225286357962
+  ],
+  "scaler_scale": [
+    575.6829887815585,
+    92.60593243532298,
+    337.4688952379483
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 1024,
+  "max_epochs": 100,
+  "patience": 10,
+  "operating_points": [
+    0.5,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "smoke": false,
+  "train_class_counts": [
+    47471,
+    155160
+  ],
+  "validation_class_counts": [
+    2529,
+    5879
+  ]
+}

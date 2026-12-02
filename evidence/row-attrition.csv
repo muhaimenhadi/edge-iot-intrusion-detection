@@ -1,0 +1,13 @@
+dataset,stage,removed_normal,removed_attack,remaining_normal,remaining_attack,remaining_total
+ton_iot,source,0,0,50000,161043,211043
+ton_iot,malformed,0,0,50000,161043,211043
+ton_iot,conflicting_labels,0,0,50000,161043,211043
+ton_iot,duplicate_inputs,8055,19439,41945,141604,183549
+ton_iot,validation,0,0,41945,141604,183549
+ton_iot,test,0,0,41945,141604,183549
+edge_iiot,source,0,0,24301,133499,157800
+edge_iiot,malformed,29,367,24272,133132,157404
+edge_iiot,conflicting_labels,112,4541,24160,128591,152751
+edge_iiot,duplicate_inputs,1181,15694,22979,112897,135876
+edge_iiot,validation,54,373,22925,112524,135449
+edge_iiot,test,79,484,22846,112040,134886

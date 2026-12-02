@@ -1,0 +1,28 @@
+{
+  "training_seed": 7,
+  "permutation_seeds": [
+    31416,
+    31417
+  ],
+  "models": [
+    "cnn_gru",
+    "cnn_lstm",
+    "cnn",
+    "cnn_width_matched"
+  ],
+  "orders": [
+    "original",
+    "permutation_1",
+    "permutation_2"
+  ],
+  "device": "CPU",
+  "epochs": 100,
+  "patience": 10,
+  "batch_size": 1024,
+  "validation_fpr_ceilings": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "smoke": false
+}
