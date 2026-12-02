@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+*.npz
+*.joblib
+*.h5
+prepared_corrected_grouped/
+results_*/
+outputs/
+RT_IOT2022
+train_test_network.csv
+ML-EdgeIIoT-dataset.csv
+/validation-thresholds.csv
